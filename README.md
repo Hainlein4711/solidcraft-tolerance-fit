@@ -6,6 +6,12 @@ Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated c
 
 ![Tolerance Stack & ISO Fit Lab](images/workshop-card.png)
 
+## Demo
+
+![Tolerance Stack & ISO Fit Lab Demo](images/demo.gif)
+
+[Watch Full HD Demo (MP4)](images/demo.mp4)
+
 ## Tools
 
 - **ISO 286 Fit Gauge & Pin** (`iso-fit-gauge`) — Computes min/max clearance in µm for `H7/g6`, `H7/h6`, `H7/k6`, `H7/p6`, and FDM fit classes live in the dialog and generates a matching gauge block and test pin.
