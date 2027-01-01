@@ -1,0 +1,16 @@
+{
+  "entry": "iso-fit-gauge",
+  "description": "Generate an H7/g6 sliding fit gauge block and mating test pin.",
+  "params": {
+    "nominal_mm": 12.0,
+    "fit_class": "H7/g6-sliding",
+    "block_height_mm": 12.0,
+    "include_pin": true
+  },
+  "expect": {
+    "model": {
+      "body_count": 2
+    },
+    "tolerance": 0.5
+  }
+}

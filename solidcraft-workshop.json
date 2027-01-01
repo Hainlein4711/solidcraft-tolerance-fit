@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "tolerance-fit",
+  "name": "Tolerance Stack & ISO Fit Lab",
+  "kind": "plugin",
+  "version": "0.1.0",
+  "licence": "Apache-2.0",
+  "min_app_version": "0.75.0",
+  "summary": "Tolerance stack-up analysis, ISO 286 fit simulation, and calibrated clearance test gauges with live dialog feedback and user presets.",
+  "description": "README.md",
+  "category": "tools",
+  "tags": [
+    "analysis",
+    "simulation",
+    "tolerance",
+    "iso286",
+    "fit",
+    "gauge",
+    "metrology",
+    "calibration"
+  ],
+  "permissions": [],
+  "files": [
+    {
+      "asset": "tolerance-fit-0.1.0.zip",
+      "role": "package"
+    },
+    {
+      "path": "images/workshop-card.png",
+      "role": "image"
+    },
+    {
+      "path": "images/iso-fit-gauge.png",
+      "role": "image"
+    },
+    {
+      "path": "images/stackup-check.png",
+      "role": "image"
+    },
+    {
+      "path": "images/print-clearance-comb.png",
+      "role": "image"
+    }
+  ]
+}

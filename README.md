@@ -1,0 +1,18 @@
+# Tolerance Stack & ISO Fit Lab (`tolerance-fit`)
+
+[![CI](https://github.com/Hainlein4711/solidcraft-tolerance-fit/actions/workflows/release.yml/badge.svg)](https://github.com/Hainlein4711/solidcraft-tolerance-fit/actions/workflows/release.yml)
+
+Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated clearance gauge generator for [SolidCraft](https://github.com/Hainlein/Solidcraft). Requires SolidCraft 0.75.0 or newer.
+
+![Tolerance Stack & ISO Fit Lab](images/workshop-card.png)
+
+## Tools
+
+- **ISO 286 Fit Gauge & Pin** (`iso-fit-gauge`) — Computes min/max clearance in µm for `H7/g6`, `H7/h6`, `H7/k6`, `H7/p6`, and FDM fit classes live in the dialog and generates a matching gauge block and test pin.
+- **1D Tolerance Stack-Up Check** (`stackup-check`) — Evaluates worst-case and 3-sigma RSS tolerance accumulation across 3 chained dimensions against a target envelope, and creates a stepped 3D tolerance stack bar.
+- **5-Slot Clearance Gauge** (`print-clearance-comb`) — Generates a 5-hole stepped clearance gauge and reference peg, saving your calibrated starting clearance in `user-storage@0.1`.
+- **Edit Last Tolerance** (`edit-last`) — Reopens the previous tolerance dialog with its saved parameters.
+
+## License
+
+Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).

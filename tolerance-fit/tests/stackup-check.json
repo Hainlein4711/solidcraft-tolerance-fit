@@ -1,0 +1,25 @@
+{
+  "entry": "stackup-check",
+  "description": "Evaluate a 3-part 1D tolerance stack-up and generate the stepped stack bar.",
+  "params": {
+    "dim1_mm": 40.0,
+    "tol1_mm": 0.15,
+    "dim2_mm": 35.0,
+    "tol2_mm": 0.15,
+    "dim3_mm": 25.0,
+    "tol3_mm": 0.20,
+    "target_gap_mm": 101.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 1,
+      "bodies": [
+        {
+          "closed": true,
+          "bbox": { "min": [0, 0, 0], "max": [100, 24, 12] }
+        }
+      ]
+    },
+    "tolerance": 0.5
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "entry": "print-clearance-comb",
+  "description": "Generate a 5-slot stepped clearance gauge block and reference test peg.",
+  "params": {
+    "base_clearance_mm": 0.10,
+    "step_mm": 0.05,
+    "pin_diameter_mm": 10.0,
+    "height_mm": 10.0
+  },
+  "expect": {
+    "model": {
+      "body_count": 2
+    },
+    "tolerance": 0.5
+  }
+}

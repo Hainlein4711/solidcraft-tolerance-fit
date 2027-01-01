@@ -1,0 +1,229 @@
+{
+  "id": "tolerance-fit",
+  "name": "Tolerance Stack & ISO Fit Lab",
+  "version": "0.1.0",
+  "min_host_version": "0.75.0",
+  "description": "Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated 3D-print clearance gauge generator with live dialog feedback.",
+  "capabilities": [
+    "commands@0.2",
+    "forms@0.1",
+    "storage@0.1",
+    "user-storage@0.1",
+    "dialog@0.1"
+  ],
+  "runtime": {
+    "module": "tolerance-fit.wasm",
+    "data_format": 1,
+    "commands": [
+      "solid.box",
+      "solid.cylinder",
+      "inspect.measure",
+      "view.fit",
+      "plugin.preview"
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Tolerance & Fit",
+        "icon": "icons/iso-fit-gauge.svg",
+        "entries": [
+          "iso-fit-gauge",
+          "stackup-check",
+          "print-clearance-comb",
+          "edit-last"
+        ]
+      }
+    ],
+    "entries": [
+      {
+        "name": "iso-fit-gauge",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "ISO 286 Fit Gauge & Pin",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/iso-fit-gauge.svg",
+          "properties": {
+            "nominal_mm": {
+              "type": "number",
+              "title": "Nominal diameter",
+              "unit": "mm",
+              "default": 12.0,
+              "minimum": 3.0,
+              "maximum": 80.0,
+              "x-solidcraft-section": "Fit"
+            },
+            "fit_class": {
+              "type": "string",
+              "title": "Fit class",
+              "enum": [
+                "H7/g6-sliding",
+                "H7/h6-locational",
+                "H7/k6-transition",
+                "H7/p6-press",
+                "fdm-loose",
+                "fdm-snug",
+                "fdm-press"
+              ],
+              "default": "H7/g6-sliding",
+              "x-solidcraft-section": "Fit"
+            },
+            "block_height_mm": {
+              "type": "number",
+              "title": "Gauge block height",
+              "unit": "mm",
+              "default": 12.0,
+              "minimum": 5.0,
+              "maximum": 40.0,
+              "x-solidcraft-section": "Gauge"
+            },
+            "include_pin": {
+              "type": "boolean",
+              "title": "Generate mating test pin",
+              "default": true,
+              "x-solidcraft-section": "Gauge"
+            }
+          }
+        }
+      },
+      {
+        "name": "stackup-check",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "1D Tolerance Stack-Up Check",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/stackup-check.svg",
+          "properties": {
+            "dim1_mm": {
+              "type": "number",
+              "title": "Part 1 nominal",
+              "unit": "mm",
+              "default": 40.0,
+              "minimum": 2.0,
+              "maximum": 500.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "tol1_mm": {
+              "type": "number",
+              "title": "Part 1 ± tolerance",
+              "unit": "mm",
+              "default": 0.15,
+              "minimum": 0.01,
+              "maximum": 5.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "dim2_mm": {
+              "type": "number",
+              "title": "Part 2 nominal",
+              "unit": "mm",
+              "default": 35.0,
+              "minimum": 2.0,
+              "maximum": 500.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "tol2_mm": {
+              "type": "number",
+              "title": "Part 2 ± tolerance",
+              "unit": "mm",
+              "default": 0.15,
+              "minimum": 0.01,
+              "maximum": 5.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "dim3_mm": {
+              "type": "number",
+              "title": "Part 3 nominal",
+              "unit": "mm",
+              "default": 25.0,
+              "minimum": 2.0,
+              "maximum": 500.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "tol3_mm": {
+              "type": "number",
+              "title": "Part 3 ± tolerance",
+              "unit": "mm",
+              "default": 0.20,
+              "minimum": 0.01,
+              "maximum": 5.0,
+              "x-solidcraft-section": "Chain"
+            },
+            "target_gap_mm": {
+              "type": "number",
+              "title": "Housing envelope",
+              "unit": "mm",
+              "default": 101.0,
+              "minimum": 5.0,
+              "maximum": 1600.0,
+              "x-solidcraft-section": "Envelope"
+            }
+          }
+        }
+      },
+      {
+        "name": "print-clearance-comb",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "title": "5-Slot Clearance Gauge",
+          "x-solidcraft-field-order": "declared",
+          "x-solidcraft-sections": "collapsible",
+          "x-solidcraft-icon": "icons/print-clearance-comb.svg",
+          "properties": {
+            "base_clearance_mm": {
+              "type": "number",
+              "title": "Starting radial clearance",
+              "unit": "mm",
+              "default": 0.10,
+              "minimum": 0.05,
+              "maximum": 0.50,
+              "x-solidcraft-section": "Clearance"
+            },
+            "step_mm": {
+              "type": "number",
+              "title": "Increment per slot",
+              "unit": "mm",
+              "default": 0.05,
+              "minimum": 0.02,
+              "maximum": 0.25,
+              "x-solidcraft-section": "Clearance"
+            },
+            "pin_diameter_mm": {
+              "type": "number",
+              "title": "Test peg diameter",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 4.0,
+              "maximum": 25.0,
+              "x-solidcraft-section": "Geometry"
+            },
+            "height_mm": {
+              "type": "number",
+              "title": "Block height",
+              "unit": "mm",
+              "default": 10.0,
+              "minimum": 4.0,
+              "maximum": 30.0,
+              "x-solidcraft-section": "Geometry"
+            }
+          }
+        }
+      },
+      {
+        "name": "edit-last",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Edit Last Tolerance",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {}
+        }
+      }
+    ]
+  }
+}

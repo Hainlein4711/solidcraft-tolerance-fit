@@ -1,0 +1,8 @@
+{
+  "entry": "edit-last",
+  "description": "Return invalid_input when edit-last is called before any tolerance analysis has been run.",
+  "params": {},
+  "expect": {
+    "error": "invalid_input"
+  }
+}
