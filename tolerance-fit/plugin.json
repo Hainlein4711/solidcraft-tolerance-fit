@@ -1,7 +1,7 @@
 {
   "id": "tolerance-fit",
   "name": "Tolerance Stack & ISO Fit Lab",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "min_host_version": "0.75.0",
   "description": "Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated 3D-print clearance gauge generator with live dialog feedback.",
   "capabilities": [
@@ -66,6 +66,7 @@
                 "H7/h6-locational",
                 "H7/k6-transition",
                 "H7/p6-press",
+                "H8/f7-running",
                 "fdm-loose",
                 "fdm-snug",
                 "fdm-press"

@@ -154,8 +154,14 @@ mod component {
         Ok(json!({
             "bodies": names,
             "fit_class": r.fit_class,
+            "hole_es_um": lim.hole_es_um,
+            "hole_ei_um": lim.hole_ei_um,
+            "shaft_es_um": lim.shaft_es_um,
+            "shaft_ei_um": lim.shaft_ei_um,
             "min_clearance_um": common::round(lim.min_clearance_um),
             "max_clearance_um": common::round(lim.max_clearance_um),
+            "print_orientation": "flat_z_up",
+            "next_step": "Print flat on the build plate (Z-up) and verify fit with the mating pin; adjust horizontal expansion if needed."
         })
         .to_string())
     }
@@ -314,5 +320,63 @@ mod tests {
     fn dialog_hook_restores_saved_base_clearance() {
         let p = tolerance::dialog_patches("print-clearance-comb", &json!({}), Some(0.15));
         assert_eq!(p["base_clearance_mm"]["default"], 0.15);
+    }
+
+    #[test]
+    fn iso286_exact_12mm_h7_g6_band() {
+        let r = tolerance::iso_fit_request(&json!({
+            "nominal_mm": 12.0,
+            "fit_class": "H7/g6-sliding"
+        }))
+        .unwrap();
+        let lim = tolerance::compute_fit_limits(&r);
+        assert_eq!(lim.hole_es_um, 18.0);
+        assert_eq!(lim.hole_ei_um, 0.0);
+        assert_eq!(lim.shaft_es_um, -6.0);
+        assert_eq!(lim.shaft_ei_um, -17.0);
+        assert_eq!(lim.min_clearance_um, 6.0);
+        assert_eq!(lim.max_clearance_um, 35.0);
+    }
+
+    #[test]
+    fn iso286_exact_25mm_h7_p6_and_40mm_h8_f7_and_5mm_65mm_bands() {
+        let r25 = tolerance::iso_fit_request(&json!({
+            "nominal_mm": 25.0,
+            "fit_class": "H7/p6-press"
+        }))
+        .unwrap();
+        let l25 = tolerance::compute_fit_limits(&r25);
+        assert_eq!(l25.min_clearance_um, -35.0);
+        assert_eq!(l25.max_clearance_um, -1.0);
+
+        let r40 = tolerance::iso_fit_request(&json!({
+            "nominal_mm": 40.0,
+            "fit_class": "H8/f7-running"
+        }))
+        .unwrap();
+        let l40 = tolerance::compute_fit_limits(&r40);
+        assert_eq!(l40.hole_es_um, 39.0);
+        assert_eq!(l40.shaft_es_um, -25.0);
+        assert_eq!(l40.min_clearance_um, 25.0);
+        assert_eq!(l40.max_clearance_um, 89.0);
+
+        let r5 = tolerance::iso_fit_request(&json!({
+            "nominal_mm": 5.0,
+            "fit_class": "H7/h6-locational"
+        }))
+        .unwrap();
+        let l5 = tolerance::compute_fit_limits(&r5);
+        assert_eq!(l5.hole_es_um, 12.0);
+        assert_eq!(l5.shaft_ei_um, -8.0);
+
+        let r65 = tolerance::iso_fit_request(&json!({
+            "nominal_mm": 65.0,
+            "fit_class": "H7/k6-transition"
+        }))
+        .unwrap();
+        let l65 = tolerance::compute_fit_limits(&r65);
+        assert_eq!(l65.hole_es_um, 30.0);
+        assert_eq!(l65.shaft_es_um, 21.0);
+        assert_eq!(l65.shaft_ei_um, 2.0);
     }
 }

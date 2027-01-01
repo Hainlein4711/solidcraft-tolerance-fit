@@ -14,6 +14,10 @@ pub struct IsoFitRequest {
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct FitLimits {
+    pub hole_es_um: f64,
+    pub hole_ei_um: f64,
+    pub shaft_es_um: f64,
+    pub shaft_ei_um: f64,
     pub min_clearance_um: f64,
     pub max_clearance_um: f64,
     pub hole_diameter_mm: f64,
@@ -59,6 +63,7 @@ pub fn iso_fit_request(params: &Value) -> Result<IsoFitRequest, PlanError> {
             "H7/h6-locational",
             "H7/k6-transition",
             "H7/p6-press",
+            "H8/f7-running",
             "fdm-loose",
             "fdm-snug",
             "fdm-press",
@@ -74,25 +79,119 @@ pub fn iso_fit_request(params: &Value) -> Result<IsoFitRequest, PlanError> {
     })
 }
 
+fn iso286_band_index(nominal_mm: f64) -> usize {
+    if nominal_mm <= 3.0 {
+        0
+    } else if nominal_mm <= 6.0 {
+        1
+    } else if nominal_mm <= 10.0 {
+        2
+    } else if nominal_mm <= 18.0 {
+        3
+    } else if nominal_mm <= 30.0 {
+        4
+    } else if nominal_mm <= 50.0 {
+        5
+    } else {
+        6
+    }
+}
+
+/// Exact ISO 286-2:2010 fundamental deviations (es, ei) in µm for 1..=80 mm.
+fn iso286_limits(nominal_mm: f64, fit_class: &str) -> (f64, f64, f64, f64) {
+    let idx = iso286_band_index(nominal_mm);
+    // (ES, EI) for holes
+    const H7: [(f64, f64); 7] = [
+        (10.0, 0.0),
+        (12.0, 0.0),
+        (15.0, 0.0),
+        (18.0, 0.0),
+        (21.0, 0.0),
+        (25.0, 0.0),
+        (30.0, 0.0),
+    ];
+    const H8: [(f64, f64); 7] = [
+        (14.0, 0.0),
+        (18.0, 0.0),
+        (22.0, 0.0),
+        (27.0, 0.0),
+        (33.0, 0.0),
+        (39.0, 0.0),
+        (46.0, 0.0),
+    ];
+    // (es, ei) for shafts
+    const F7: [(f64, f64); 7] = [
+        (-6.0, -16.0),
+        (-10.0, -22.0),
+        (-13.0, -28.0),
+        (-16.0, -34.0),
+        (-20.0, -41.0),
+        (-25.0, -50.0),
+        (-30.0, -60.0),
+    ];
+    const G6: [(f64, f64); 7] = [
+        (-2.0, -8.0),
+        (-4.0, -12.0),
+        (-5.0, -14.0),
+        (-6.0, -17.0),
+        (-7.0, -20.0),
+        (-9.0, -25.0),
+        (-10.0, -29.0),
+    ];
+    const H6: [(f64, f64); 7] = [
+        (0.0, -6.0),
+        (0.0, -8.0),
+        (0.0, -9.0),
+        (0.0, -11.0),
+        (0.0, -13.0),
+        (0.0, -16.0),
+        (0.0, -19.0),
+    ];
+    const K6: [(f64, f64); 7] = [
+        (6.0, 0.0),
+        (9.0, 1.0),
+        (10.0, 1.0),
+        (12.0, 1.0),
+        (15.0, 2.0),
+        (18.0, 2.0),
+        (21.0, 2.0),
+    ];
+    const P6: [(f64, f64); 7] = [
+        (12.0, 6.0),
+        (20.0, 12.0),
+        (24.0, 15.0),
+        (29.0, 18.0),
+        (35.0, 22.0),
+        (42.0, 26.0),
+        (51.0, 32.0),
+    ];
+
+    match fit_class {
+        "H7/g6-sliding" => (H7[idx].0, H7[idx].1, G6[idx].0, G6[idx].1),
+        "H7/h6-locational" => (H7[idx].0, H7[idx].1, H6[idx].0, H6[idx].1),
+        "H7/k6-transition" => (H7[idx].0, H7[idx].1, K6[idx].0, K6[idx].1),
+        "H7/p6-press" => (H7[idx].0, H7[idx].1, P6[idx].0, P6[idx].1),
+        "H8/f7-running" => (H8[idx].0, H8[idx].1, F7[idx].0, F7[idx].1),
+        "fdm-loose" => (100.0, 0.0, -150.0, -250.0),
+        "fdm-snug" => (60.0, 0.0, -40.0, -140.0),
+        _ => (0.0, -40.0, 50.0, -50.0), // fdm-press
+    }
+}
+
 pub fn compute_fit_limits(r: &IsoFitRequest) -> FitLimits {
-    // Standard IT7 / IT6 band scaling with diameter (ISO 286 approximation + FDM presets)
-    let it6 = 6.0 + 0.45 * r.nominal_mm.powf(0.45);
-    let it7 = it6 * 1.6;
-    let (shaft_es, shaft_ei) = match r.fit_class.as_str() {
-        "H7/g6-sliding" => (-6.0, -6.0 - it6),
-        "H7/h6-locational" => (0.0, -it6),
-        "H7/k6-transition" => (1.5 + it6, 1.5),
-        "H7/p6-press" => (18.0 + it6, 18.0),
-        "fdm-loose" => (-250.0, -350.0),
-        "fdm-snug" => (-100.0, -200.0),
-        _ => (50.0, -50.0), // fdm-press
-    };
-    let min_clearance_um = 0.0 - shaft_es;
-    let max_clearance_um = it7 - shaft_ei;
-    let mid_clearance_mm = ((min_clearance_um + max_clearance_um) * 0.5) / 1000.0;
-    let hole_diameter_mm = r.nominal_mm;
-    let pin_diameter_mm = (r.nominal_mm - mid_clearance_mm).max(1.0);
+    let (hole_es_um, hole_ei_um, shaft_es_um, shaft_ei_um) =
+        iso286_limits(r.nominal_mm, r.fit_class.as_str());
+    let min_clearance_um = hole_ei_um - shaft_es_um;
+    let max_clearance_um = hole_es_um - shaft_ei_um;
+    let hole_mid_mm = (hole_es_um + hole_ei_um) * 0.5 / 1000.0;
+    let shaft_mid_mm = (shaft_es_um + shaft_ei_um) * 0.5 / 1000.0;
+    let hole_diameter_mm = r.nominal_mm + hole_mid_mm;
+    let pin_diameter_mm = (r.nominal_mm + shaft_mid_mm).max(1.0);
     FitLimits {
+        hole_es_um,
+        hole_ei_um,
+        shaft_es_um,
+        shaft_ei_um,
         min_clearance_um,
         max_clearance_um,
         hole_diameter_mm,
@@ -278,7 +377,11 @@ pub fn dialog_patches(entry: &str, values: &Value, saved_base_cl: Option<f64>) -
             json!({
                 "fit_class": {
                     "hint": format!(
-                        "Clearance: {:.0}..{:.0} µm | Hole: {:.3} mm | Pin: {:.3} mm",
+                        "ISO 286-2 | Hole {:+.0}/{:+.0} µm | Shaft {:+.0}/{:+.0} µm | Clearance: {:.0}..{:.0} µm | Bore {:.3} mm / Pin {:.3} mm",
+                        lim.hole_es_um,
+                        lim.hole_ei_um,
+                        lim.shaft_es_um,
+                        lim.shaft_ei_um,
                         lim.min_clearance_um,
                         lim.max_clearance_um,
                         round(lim.hole_diameter_mm),
