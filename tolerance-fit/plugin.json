@@ -1,7 +1,7 @@
 {
   "id": "tolerance-fit",
   "name": "Tolerance Stack & ISO Fit Lab",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "min_host_version": "0.75.0",
   "description": "Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated 3D-print clearance gauge generator with live dialog feedback.",
   "capabilities": [
@@ -61,18 +61,50 @@
             "fit_class": {
               "type": "string",
               "title": "Fit class",
-              "enum": [
-                "H7/g6-sliding",
-                "H7/h6-locational",
-                "H7/k6-transition",
-                "H7/p6-press",
-                "H8/f7-running",
-                "fdm-loose",
-                "fdm-snug",
-                "fdm-press"
-              ],
               "default": "H7/g6-sliding",
-              "x-solidcraft-section": "Fit"
+              "x-solidcraft-section": "Fit",
+              "oneOf": [
+                {
+                  "const": "H7/g6-sliding",
+                  "title": "H7/g6 Sliding Fit",
+                  "x-solidcraft-image": "choices/fit-h7-g6.png"
+                },
+                {
+                  "const": "H7/h6-locational",
+                  "title": "H7/h6 Locational Fit",
+                  "x-solidcraft-image": "choices/fit-h7-h6.png"
+                },
+                {
+                  "const": "H7/k6-transition",
+                  "title": "H7/k6 Transition Fit",
+                  "x-solidcraft-image": "choices/fit-h7-k6.png"
+                },
+                {
+                  "const": "H7/p6-press",
+                  "title": "H7/p6 Press Fit",
+                  "x-solidcraft-image": "choices/fit-h7-p6.png"
+                },
+                {
+                  "const": "H8/f7-running",
+                  "title": "H8/f7 Running Fit",
+                  "x-solidcraft-image": "choices/fit-h8-f7.png"
+                },
+                {
+                  "const": "fdm-loose",
+                  "title": "FDM Loose (+0.25..0.35 mm)",
+                  "x-solidcraft-image": "choices/fit-fdm-loose.png"
+                },
+                {
+                  "const": "fdm-snug",
+                  "title": "FDM Snug (+0.10..0.20 mm)",
+                  "x-solidcraft-image": "choices/fit-fdm-snug.png"
+                },
+                {
+                  "const": "fdm-press",
+                  "title": "FDM Press (Interference)",
+                  "x-solidcraft-image": "choices/fit-fdm-press.png"
+                }
+              ]
             },
             "block_height_mm": {
               "type": "number",
@@ -116,7 +148,7 @@
             },
             "tol1_mm": {
               "type": "number",
-              "title": "Part 1 ± tolerance",
+              "title": "Part 1 \u00b1 tolerance",
               "unit": "mm",
               "default": 0.15,
               "minimum": 0.01,
@@ -134,7 +166,7 @@
             },
             "tol2_mm": {
               "type": "number",
-              "title": "Part 2 ± tolerance",
+              "title": "Part 2 \u00b1 tolerance",
               "unit": "mm",
               "default": 0.15,
               "minimum": 0.01,
@@ -152,7 +184,7 @@
             },
             "tol3_mm": {
               "type": "number",
-              "title": "Part 3 ± tolerance",
+              "title": "Part 3 \u00b1 tolerance",
               "unit": "mm",
               "default": 0.2,
               "minimum": 0.01,

@@ -3,7 +3,7 @@
   "id": "tolerance-fit",
   "name": "Tolerance Stack & ISO Fit Lab",
   "kind": "plugin",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "licence": "Apache-2.0",
   "min_app_version": "0.75.0",
   "summary": "Tolerance stack-up analysis, ISO 286 fit simulation, and calibrated clearance test gauges with live dialog feedback and user presets.",
@@ -22,7 +22,7 @@
   "permissions": [],
   "files": [
     {
-      "asset": "tolerance-fit-0.2.0.zip",
+      "asset": "tolerance-fit-0.2.1.zip",
       "role": "package"
     },
     {
