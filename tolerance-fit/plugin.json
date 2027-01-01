@@ -1,7 +1,7 @@
 {
   "id": "tolerance-fit",
   "name": "Tolerance Stack & ISO Fit Lab",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "min_host_version": "0.75.0",
   "description": "Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated 3D-print clearance gauge generator with live dialog feedback.",
   "capabilities": [
@@ -11,6 +11,9 @@
     "user-storage@0.1",
     "dialog@0.1"
   ],
+  "updates": {
+    "github": "Hainlein4711/solidcraft-tolerance-fit"
+  },
   "runtime": {
     "module": "tolerance-fit.wasm",
     "data_format": 1,
@@ -52,7 +55,8 @@
               "default": 12.0,
               "minimum": 3.0,
               "maximum": 80.0,
-              "x-solidcraft-section": "Fit"
+              "x-solidcraft-section": "Fit",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tolerance-fit#readme"
             },
             "fit_class": {
               "type": "string",
@@ -84,7 +88,8 @@
               "default": true,
               "x-solidcraft-section": "Gauge"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create ISO 286 Fit Gauge & Pin"
         }
       },
       {
@@ -105,7 +110,8 @@
               "default": 40.0,
               "minimum": 2.0,
               "maximum": 500.0,
-              "x-solidcraft-section": "Chain"
+              "x-solidcraft-section": "Chain",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tolerance-fit#readme"
             },
             "tol1_mm": {
               "type": "number",
@@ -147,7 +153,7 @@
               "type": "number",
               "title": "Part 3 ± tolerance",
               "unit": "mm",
-              "default": 0.20,
+              "default": 0.2,
               "minimum": 0.01,
               "maximum": 5.0,
               "x-solidcraft-section": "Chain"
@@ -161,7 +167,8 @@
               "maximum": 1600.0,
               "x-solidcraft-section": "Envelope"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create 1D Tolerance Stack-Up Check"
         }
       },
       {
@@ -179,10 +186,11 @@
               "type": "number",
               "title": "Starting radial clearance",
               "unit": "mm",
-              "default": 0.10,
+              "default": 0.1,
               "minimum": 0.05,
-              "maximum": 0.50,
-              "x-solidcraft-section": "Clearance"
+              "maximum": 0.5,
+              "x-solidcraft-section": "Clearance",
+              "x-solidcraft-help": "https://github.com/Hainlein4711/solidcraft-tolerance-fit#readme"
             },
             "step_mm": {
               "type": "number",
@@ -211,7 +219,8 @@
               "maximum": 30.0,
               "x-solidcraft-section": "Geometry"
             }
-          }
+          },
+          "x-solidcraft-submit-label": "Create 5-Slot Clearance Gauge"
         }
       },
       {
@@ -221,7 +230,8 @@
           "type": "object",
           "title": "Edit Last Tolerance",
           "x-solidcraft-icon": "icons/edit-last.svg",
-          "properties": {}
+          "properties": {},
+          "x-solidcraft-submit-label": "Edit Last Tolerance"
         }
       }
     ]

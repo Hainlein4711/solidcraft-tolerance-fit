@@ -13,6 +13,13 @@ Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated c
 - **5-Slot Clearance Gauge** (`print-clearance-comb`) — Generates a 5-hole stepped clearance gauge and reference peg, saving your calibrated starting clearance in `user-storage@0.1`.
 - **Edit Last Tolerance** (`edit-last`) — Reopens the previous tolerance dialog with its saved parameters.
 
+
+## Works well with
+
+- [FDM Toolkit](https://workshop.solidcraft.io/plugin/hainlein/fdm-toolkit)
+- [Shaft Couplings & Hubs](https://workshop.solidcraft.io/plugin/hainlein/couplings)
+- [Snap-Fits & Print Hinges](https://workshop.solidcraft.io/plugin/hainlein/snap-fits)
+
 ## License
 
 Dual-licensed under [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE).
