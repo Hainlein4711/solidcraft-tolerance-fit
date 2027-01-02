@@ -28,10 +28,11 @@ mod component {
                 "iso-fit-gauge" => run_iso_fit(&params),
                 "stackup-check" => run_stackup(&params),
                 "print-clearance-comb" => run_comb(&params),
-                "edit-last" => run_edit_last(),
+                "edit-last" => run_edit_last(false),
+                "replace-last" => run_edit_last(true),
                 other => Err(invalid("entry", format!("unknown entry: {other}"))),
             };
-            if result.is_ok() && entry != "edit-last" {
+            if result.is_ok() && !matches!(entry.as_str(), "edit-last" | "replace-last") {
                 let _ = commands::run("view.fit", "{}");
                 if !is_preview() {
                     let saved = json!({ "entry": entry, "params": params });
@@ -71,7 +72,9 @@ mod component {
             .unwrap_or(false)
     }
 
-    fn run_edit_last() -> Result<String, PluginError> {
+    /// Reopens the last dialog. With `replace` SolidCraft also takes back the step that made the
+    /// part. It does so only while that step is the newest one, so later work is never lost.
+    fn run_edit_last(replace: bool) -> Result<String, PluginError> {
         let Ok(bytes) = storage::get_blob(None, "last_run.json", 0, 1_048_576) else {
             return Err(invalid(
                 "edit-last",
@@ -94,7 +97,14 @@ mod component {
             .filter(|s| !s.is_empty())
             .ok_or_else(|| invalid("edit-last", "stored run has no entry name"))?;
         let params = saved.get("params").cloned().unwrap_or_else(|| json!({}));
+        if replace && is_preview() {
+            return Ok(json!({"opened": false, "entry": entry}).to_string());
+        }
         match forms::open(entry, &params.to_string()) {
+            Ok(()) if replace => {
+                commands::run("plugin.undo_own", "{}")?;
+                Ok(json!({"opened": true, "replaces": true, "entry": entry, "params": params}).to_string())
+            }
             Ok(()) => Ok(json!({"opened": true, "entry": entry, "params": params}).to_string()),
             Err(_) => Ok(json!({
                 "opened": false,

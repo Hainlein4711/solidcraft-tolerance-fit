@@ -1,0 +1,8 @@
+{
+  "entry": "replace-last",
+  "description": "Nothing to replace in an empty design.",
+  "params": {},
+  "expect": {
+    "error": "invalid_input"
+  }
+}

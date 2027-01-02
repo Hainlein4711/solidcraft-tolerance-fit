@@ -1,15 +1,16 @@
 {
   "id": "tolerance-fit",
   "name": "Tolerance Stack & ISO Fit Lab",
-  "version": "0.2.1",
-  "min_host_version": "0.75.0",
+  "version": "0.3.0",
+  "min_host_version": "0.80.0",
   "description": "Tolerance stack-up analysis, ISO 286 hole/shaft fit simulation, and calibrated 3D-print clearance gauge generator with live dialog feedback.",
   "capabilities": [
     "commands@0.2",
     "forms@0.1",
     "storage@0.1",
     "user-storage@0.1",
-    "dialog@0.1"
+    "dialog@0.1",
+    "undo-own@0.1"
   ],
   "updates": {
     "github": "Hainlein4711/solidcraft-tolerance-fit"
@@ -22,7 +23,8 @@
       "solid.cylinder",
       "inspect.measure",
       "view.fit",
-      "plugin.preview"
+      "plugin.preview",
+      "plugin.undo_own"
     ],
     "ribbon_groups": [
       {
@@ -32,7 +34,8 @@
           "iso-fit-gauge",
           "stackup-check",
           "print-clearance-comb",
-          "edit-last"
+          "edit-last",
+          "replace-last"
         ]
       }
     ],
@@ -254,6 +257,17 @@
             }
           },
           "x-solidcraft-submit-label": "Create 5-Slot Clearance Gauge"
+        }
+      },
+      {
+        "name": "replace-last",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "title": "Replace Last Tolerance",
+          "x-solidcraft-icon": "icons/edit-last.svg",
+          "properties": {},
+          "x-solidcraft-submit-label": "Replace Last Tolerance"
         }
       },
       {

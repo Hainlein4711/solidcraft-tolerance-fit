@@ -52,10 +52,15 @@ function fieldProblem(key, p) {
   if (kind === "array") {
     const bad = Object.keys(p).filter((k) => !SELECTION.includes(k));
     if (bad.length) return `selection field with unsupported key(s) ${bad.join(", ")}`;
+    const pick = p["x-solidcraft-selection"];
+    if (pick !== undefined && !(pick?.version === 1 && Array.isArray(pick.accept) && Object.keys(pick).length === 2)) {
+      return 'x-solidcraft-selection is not {"version": 1, "accept": [...]}';
+    }
     if (!("x-solidcraft-selection" in p) && !["bodies", "body_ids", "selection", "target", "targets"].includes(key)) {
       return "list field without x-solidcraft-selection";
     }
-    if (p.items && (Object.keys(p.items).length !== 1 || !["string", "object"].includes(p.items.type))) return "items may only give its type";
+    const types = pick === undefined ? ["string", "object"] : ["object"];
+    if (p.items && (Object.keys(p.items).length !== 1 || !types.includes(p.items.type))) return `items may only be {"type": ${types.map((t) => `"${t}"`).join(" or ")}}`;
     return null;
   }
   if (typeof kind !== "string") return "no type";
